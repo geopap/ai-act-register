@@ -1,0 +1,35 @@
+{
+  "company": { "name": "A Swiss software company (fictional)", "euEstablished": false },
+  "systems": [
+    {
+      "id": "CH-01",
+      "name": "Hiring assistant sold to EU customers",
+      "description": "The company's own SaaS product: ranks applicants for its customers in Germany and Austria.",
+      "sourcing": "own-name",
+      "usedInternally": false,
+      "scope": { "placedOnEuMarket": true },
+      "annexIII": ["recruitment"],
+      "profiling": true,
+      "personalData": true,
+      "builders": ["Product engineering"]
+    },
+    {
+      "id": "CH-02",
+      "name": "Credit check for EU customers",
+      "description": "A vendor model scores private customers in the EU who buy on instalments.",
+      "sourcing": "vendor",
+      "scope": { "outputUsedInEu": true },
+      "annexIII": ["credit"],
+      "profiling": true,
+      "personalData": true,
+      "users": ["Billing team"]
+    },
+    {
+      "id": "CH-03",
+      "name": "Internal coding assistant",
+      "description": "Developers in Zurich use a coding assistant; nothing it produces is used to make decisions about people in the EU.",
+      "sourcing": "vendor",
+      "users": ["Product engineering"]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "company": {
+    "name": "Varnholt Group (fictional)",
+    "euEstablished": true
+  },
+  "systems": [
+    {
+      "id": "S-01",
+      "name": "Microsoft 365 Copilot",
+      "description": "Writing, summarising and meeting notes for all office staff.",
+      "sourcing": "vendor",
+      "transparency": [
+        "synthetic"
+      ],
+      "personalData": true,
+      "users": [
+        "Office staff"
+      ],
+      "context": [
+        "Microsoft, as provider, also carries the obligations for its general-purpose AI models (Chapter V)."
+      ]
+    },
+    {
+      "id": "S-02",
+      "name": "Website service chatbot",
+      "description": "Built in-house on a general-purpose model; answers customer questions on the website.",
+      "sourcing": "in-house",
+      "transparency": [
+        "interaction"
+      ],
+      "personalData": true,
+      "users": [
+        "Customer service team"
+      ],
+      "builders": [
+        "Digital & data team"
+      ]
+    },
+    {
+      "id": "S-03",
+      "name": "Marketing image and copy generator",
+      "description": "A vendor generative tool for product images, social posts and campaign copy.",
+      "sourcing": "vendor",
+      "transparency": [
+        "synthetic"
+      ],
+      "users": [
+        "Marketing team"
+      ],
+      "uncertain": [
+        "Do any generated images or videos resemble real people, places or events closely enough to pass as authentic? If yes, they are deep fakes and you must label them (Art. 50(4))."
+      ]
+    },
+    {
+      "id": "S-04",
+      "name": "CEO voice clone for internal videos",
+      "description": "Synthetic voice of the CEO reading internal announcements.",
+      "sourcing": "vendor",
+      "transparency": [
+        "deepfake"
+      ],
+      "users": [
+        "Internal communications"
+      ]
+    },
+    {
+      "id": "S-05",
+      "name": "CV screening in recruiting",
+      "description": "A vendor tool that ranks applications for installer and office roles.",
+      "sourcing": "vendor",
+      "annexIII": [
+        "recruitment"
+      ],
+      "profiling": true,
+      "personalData": true,
+      "users": [
+        "HR recruiters"
+      ]
+    },
+    {
+      "id": "S-06",
+      "name": "Credit scoring for heat-pump financing",
+      "description": "A vendor model scores consumers applying for instalment financing.",
+      "sourcing": "vendor",
+      "annexIII": [
+        "credit"
+      ],
+      "profiling": true,
+      "personalData": true,
+      "users": [
+        "Consumer finance team"
+      ]
+    },
+    {
+      "id": "S-07",
+      "name": "Field-technician performance ranking",
+      "description": "An in-house dashboard ranks technicians by speed and first-time fix rate and feeds bonus decisions.",
+      "sourcing": "in-house",
+      "annexIII": [
+        "workforce"
+      ],
+      "profiling": true,
+      "workplace": true,
+      "personalData": true,
+      "users": [
+        "Field service managers"
+      ],
+      "builders": [
+        "Digital & data team"
+      ]
+    },
+    {
+      "id": "S-08",
+      "name": "Call-centre emotion monitoring",
+      "description": "Proposed: detects agent stress and frustration from voice to coach agents.",
+      "sourcing": "vendor",
+      "prohibited": [
+        "emotion-workplace"
+      ],
+      "users": [
+        "Customer service team leads"
+      ]
+    },
+    {
+      "id": "S-09",
+      "name": "Payment fraud detection",
+      "description": "The payment provider's model flags suspicious transactions.",
+      "sourcing": "vendor",
+      "personalData": true,
+      "users": [
+        "Finance operations"
+      ],
+      "context": [
+        "Fraud detection is explicitly excluded from the credit-scoring use case in Annex III(5)(b)."
+      ]
+    },
+    {
+      "id": "S-10",
+      "name": "Heat-pump predictive maintenance",
+      "description": "In-house model predicts component failures to schedule service visits.",
+      "sourcing": "in-house",
+      "users": [
+        "Service planners"
+      ],
+      "builders": [
+        "Digital & data team"
+      ],
+      "context": [
+        "Not a safety component under the amended Art. 3(14): its purpose is service efficiency, not preventing risks to health and safety."
+      ]
+    },
+    {
+      "id": "S-11",
+      "name": "Installer route optimisation",
+      "description": "Vendor tool plans daily routes for installers.",
+      "sourcing": "vendor",
+      "users": [
+        "Dispatchers"
+      ]
+    },
+    {
+      "id": "S-12",
+      "name": "Invoice data extraction",
+      "description": "Vendor document AI reads supplier invoices into the ERP.",
+      "sourcing": "vendor",
+      "users": [
+        "Finance operations"
+      ]
+    }
+  ]
+}

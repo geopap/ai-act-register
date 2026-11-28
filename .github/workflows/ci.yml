@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: ['18', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Examples run
+        run: |
+          node scripts/aiact.mjs register examples/company-register.json --as-of 2026-11-28 > /dev/null
+          node scripts/aiact.mjs check examples/cv-screening.json --as-of 2026-11-28 > /dev/null

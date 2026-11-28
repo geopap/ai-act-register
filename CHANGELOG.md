@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0 (28 November 2026)
+
+First release.
+
+- Register mode for a whole company, and check mode for one system
+- Rules for Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI), checked against the Official Journal on 28 November 2026:
+  - prohibited practices, including the new Art. 5(1)(ba) and (bb) from 2 December 2026
+  - high-risk via Annex I and Annex III, with the postponed dates (2 December 2027, 2 August 2028)
+  - the amended definition of a safety component (Art. 3(14))
+  - the amended AI literacy duty (Art. 4)
+  - transparency duties by role, including the Art. 50(2) transition to 2 December 2026
+  - territorial scope for companies outside the EU
+- AI-literacy plan by role, with an evidence log
+- Four examples and 18 tests
