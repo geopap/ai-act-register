@@ -1,0 +1,12 @@
+{
+  "company": { "name": "An online retailer (fictional)", "euEstablished": true },
+  "system": {
+    "name": "Website service chatbot",
+    "description": "Built in-house on a general-purpose model; answers order and returns questions on the website.",
+    "sourcing": "in-house",
+    "transparency": ["interaction"],
+    "personalData": true,
+    "users": ["Customer service team"],
+    "builders": ["E-commerce development team"]
+  }
+}

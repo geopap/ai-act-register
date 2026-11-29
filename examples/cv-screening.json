@@ -1,0 +1,12 @@
+{
+  "company": { "name": "A mid-sized EU employer (fictional)", "euEstablished": true },
+  "system": {
+    "name": "CV screening in recruiting",
+    "description": "A vendor tool that ranks job applications and suggests a shortlist to recruiters.",
+    "sourcing": "vendor",
+    "annexIII": ["recruitment"],
+    "profiling": true,
+    "personalData": true,
+    "users": ["HR recruiters", "Hiring managers"]
+  }
+}

@@ -1,2 +1,117 @@
 # ai-act-register
-Claude skill: your company's EU AI Act register in 10 minutes. Role, risk class, deadline and obligations per AI tool, with the article behind each, plus an AI-literacy plan. Up to date with the Digital Omnibus. Deterministic, tested, offline.
+
+**Paste the AI tools your company uses. Get your EU AI Act register: each system's role, risk class, deadline and obligations with the article behind it, plus an AI-literacy plan by role. Ten minutes, offline, before you call legal.**
+
+A Claude skill, up to date with the **Digital Omnibus** (Regulation (EU) 2026/1744). Legal basis checked against the Official Journal on 28 November 2026.
+
+[![CI](https://github.com/geopap/ai-act-register/actions/workflows/ci.yml/badge.svg)](https://github.com/geopap/ai-act-register/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+![AI Act register for a fictional company: 12 tools, 1 prohibited, 2 with transparency duties now, 3 high-risk from December 2027, 6 minimal risk](docs/register.png)
+
+*Example output for a fictional mid-sized company. Full result, with obligations, the AI-literacy plan and questions for legal counsel: [examples/company-register.md](examples/company-register.md).*
+
+---
+
+## The question it answers
+
+Every company using AI now has to answer: **which of our AI tools does the AI Act affect, what do we have to do, and by when?** Most tools answer it for one system at a time, for engineers or lawyers. This skill answers it for **the whole company**, for the managers who have to decide:
+
+- **What needs action this year**: prohibited uses to stop, and transparency duties that already apply.
+- **What needs preparation**: high-risk systems, with the postponed dates (**2 December 2027** for Annex III, **2 August 2028** for Annex I).
+- **What everyone needs**: AI literacy (Art. 4), which applies to every company whatever the risk, with a plan by role that says what it does *not* require.
+- **What to ask legal counsel**: the open points, ready to send.
+
+## What makes it different
+
+| | |
+|---|---|
+| **A register for the whole company** | A list of tools in, one table out, sorted by urgency |
+| **The code decides, the AI explains** | Class, role, dates and obligations come from a small, tested script ([`scripts/aiact.mjs`](scripts/aiact.mjs)). The same answers always give the same result, so it can be audited. |
+| **Duties follow your role** | Using a vendor chatbot is not the same as building one: Art. 50(1) disclosure is the provider's duty, deep-fake labelling the deployer's. The register gets this right per system. |
+| **An honest AI-literacy plan** | Role-based needs and measures, an evidence log, and the Commission's position that **no certificate** is required |
+| **A proportionate verdict** | Minimal risk gets "AI literacy only", not a 200-point checklist |
+| **Companies outside the EU** | When the Act reaches a Swiss or other non-EU company, and when it doesn't ([example](examples/swiss-company.md)) |
+| **Conservative and cited** | When a fact is unclear, the higher class is used and the question is listed. Every conclusion cites its article. |
+
+For engineering-level depth on a single system (technical documentation, FRIA drafting, GPAI thresholds), see the excellent [morellid/ai-act-skill](https://github.com/morellid/ai-act-skill). The two work well together.
+
+## Install
+
+```bash
+git clone https://github.com/geopap/ai-act-register.git ~/.claude/skills/ai-act-register
+```
+
+Then ask Claude, for example:
+
+> *"Here are the AI tools we use: Microsoft 365 Copilot for office staff, a chatbot we built on our website, a vendor CV-screening tool in HR, and a credit check for consumer financing. Which ones does the AI Act affect?"*
+
+> *"Is our employee performance dashboard high-risk under the AI Act?"*
+
+> *"We are a Swiss company selling software to German customers. Does the AI Act apply to us?"*
+
+Requires Node.js 18 or later for the bundled script. No dependencies, no API keys, no network access: your descriptions stay on your machine.
+
+## Try the script directly
+
+```bash
+node scripts/aiact.mjs register examples/company-register.json
+node scripts/aiact.mjs check examples/cv-screening.json
+node scripts/aiact.mjs register examples/swiss-company.json --as-of 2026-11-28 --json
+```
+
+## Examples
+
+| Example | Shows |
+|---|---|
+| [Company register](examples/company-register.md) | 12 typical tools of a fictional mid-sized company: one prohibited, two transparency duties, three high-risk, six minimal, and the AI-literacy plan |
+| [CV screening](examples/cv-screening.md) | A high-risk deployer: obligations, worker information, dates, oversight training |
+| [Customer chatbot](examples/customer-chatbot.md) | A provider's transparency duty that already applies |
+| [Swiss company](examples/swiss-company.md) | Territorial scope: selling into the EU, output used in the EU, and an internal tool that stays out of scope |
+
+## What it covers
+
+- Scope: territorial (Art. 2(1)) and exclusions (military, research, personal use)
+- Roles: provider, deployer, and when a deployer becomes a provider (Art. 25(1))
+- Prohibited practices (Art. 5), including the **new Omnibus prohibitions** on non-consensual intimate imagery and child sexual abuse material from **2 December 2026**
+- High-risk via Annex I and Annex III, the Art. 6(3) exception (never with profiling), and the amended definition of a safety component
+- Provider and deployer obligations, worker information, fundamental rights impact assessment, right to explanation
+- Transparency duties (Art. 50) by role, including the 2 December 2026 transition for Art. 50(2)
+- AI literacy (Art. 4) in its amended wording
+- Application dates after the Omnibus
+
+**Not covered:** obligations of general-purpose AI model providers (Chapter V), national penalty laws, sector rules, and documents such as conformity assessments or impact assessments (the register lists them as obligations but does not write them). See [reference/legal-basis.md](reference/legal-basis.md).
+
+## How it works
+
+1. **[SKILL.md](SKILL.md)** tells Claude how to collect the systems, ask only the questions that change the result, and fill in a small JSON file.
+2. **[scripts/aiact.mjs](scripts/aiact.mjs)** classifies each system using the rules in **[scripts/rules.mjs](scripts/rules.mjs)**, where every rule cites its article, and prints the register.
+3. Claude adds a short plain-language summary on top, without changing the result.
+
+```
+SKILL.md                     method, questions, output
+reference/                   classification guide, AI literacy, territorial scope, legal basis
+scripts/rules.mjs            the AI Act rules as data, each with its article
+scripts/aiact.mjs            classifier and register (zero dependencies)
+tests/                       one test per rule; examples must match the script
+examples/                    inputs and generated outputs
+```
+
+```bash
+npm test     # 18 tests
+```
+
+## Disclaimer
+
+**Screening, not legal advice.** The register gives a structured first assessment based on what you describe. It does not replace legal advice, and it reflects the law as of the date in its footer. Confirm prohibited and high-risk results with legal counsel before deciding. See [DISCLAIMER.md](DISCLAIMER.md).
+
+## About
+
+Built by **George Papadongonas** ([georgepapadongonas.com](https://georgepapadongonas.com)), a product and digital leader focused on AI value creation: turning AI from pilots into measurable P&L impact, with the governance, compliance and security that let it scale.
+
+It reuses the screening rules of the [AI Use-Case Intake](https://github.com/geopap/ai-use-case-intake), part of a five-stage product and AI life cycle on [github.com/geopap](https://github.com/geopap). *All examples are synthetic; Varnholt Group is fictional.*
+
+Corrections from practitioners are welcome: please open an issue with the article and the case.
+
+## License
+
+[MIT](LICENSE)
